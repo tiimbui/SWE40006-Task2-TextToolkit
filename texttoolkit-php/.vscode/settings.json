@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/c743a8ad-a25f-478a-b35a-e8b55ba7f305/resourceGroups/SWE40006-Task2/providers/Microsoft.Web/sites/texttoolkit-php-40921",
+    "appService.deploySubpath": "."
+}

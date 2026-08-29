@@ -1,0 +1,28 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+
+# Publish output and profiles (may contain credentials)
+[Pp]ublish/
+*.pubxml
+*.pubxml.user
+*.publishsettings
+PublishProfiles/
+
+# Local secrets - never commit these
+appsettings.Development.local.json
+*.env
+.env
+
+# Deployment records written by the provisioning scripts.
+# These contain a subscription id, so they stay local.
+deployment-record.json
+evidence-subscription.json
+evidence-verification-*.txt
+
+# OS noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,59 @@
+@model TextToolkit.Web.Models.AnalyzeViewModel
+@{
+    ViewData["Title"] = "TextToolkit Web";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="display-6">TextToolkit Web</h1>
+        <p class="text-muted">
+            Paste text below to get a readability breakdown.
+            Limit: @Model.MaxInputLength characters (set by App Setting
+            <code>TextToolkit__MaxInputLength</code>).
+        </p>
+
+        <form method="post" asp-controller="Home" asp-action="Index">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label" for="InputText">Text to analyse</label>
+                <textarea id="InputText" name="InputText" class="form-control" rows="10">@Model.InputText</textarea>
+                <span asp-validation-for="InputText" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Analyse</button>
+        </form>
+
+        @if (Model.Result is not null)
+        {
+            <h2 class="h4 mt-4">Results</h2>
+            <table class="table table-sm table-striped">
+                <tbody>
+                    <tr><th scope="row">Characters</th><td>@Model.Result.Characters</td></tr>
+                    <tr><th scope="row">Characters (no spaces)</th><td>@Model.Result.CharactersNoSpaces</td></tr>
+                    <tr><th scope="row">Words</th><td>@Model.Result.Words</td></tr>
+                    <tr><th scope="row">Sentences</th><td>@Model.Result.Sentences</td></tr>
+                    <tr><th scope="row">Paragraphs</th><td>@Model.Result.Paragraphs</td></tr>
+                    <tr><th scope="row">Estimated reading time</th><td>@Model.Result.ReadingMinutes minutes</td></tr>
+                    <tr><th scope="row">Longest word</th><td>@Model.Result.LongestWord</td></tr>
+                </tbody>
+            </table>
+
+            @if (Model.Result.TopWords.Count > 0)
+            {
+                <h3 class="h6">Most frequent words (4+ letters)</h3>
+                <ul>
+                    @foreach (var pair in Model.Result.TopWords)
+                    {
+                        <li>@pair.Key &mdash; @pair.Value</li>
+                    }
+                </ul>
+            }
+        }
+
+        <hr />
+        <p class="small text-muted">
+            Served by: <strong>@Model.EnvironmentLabel</strong> &middot;
+            Runtime: ASP.NET Core on @System.Runtime.InteropServices.RuntimeInformation.OSDescription &middot;
+            <a href="/health">/health</a>
+        </p>
+    </div>
+</div>

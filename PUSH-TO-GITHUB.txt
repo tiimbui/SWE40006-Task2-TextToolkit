@@ -1,0 +1,36 @@
+Publishing this source to a public GitHub repository
+====================================================
+The brief requires a link to a publicly accessible repository containing your
+application source. Task 1 used github.com/tiimbui, so keep the same account.
+
+1. Create an EMPTY public repo on github.com named:  SWE40006-Task2-TextToolkit
+   Do not let GitHub add a README, .gitignore or licence - this folder has them.
+
+2. Open a terminal in the folder that contains TextToolkit.Web, texttoolkit-php
+   and scripts, then run:
+
+   git init -b main
+   git add .
+   git status                 <-- CHECK THIS before committing, see note below
+   git commit -m "SWE40006 Task 2: TextToolkit web apps and Azure provisioning scripts"
+   git remote add origin https://github.com/tiimbui/SWE40006-Task2-TextToolkit.git
+   git push -u origin main
+
+3. Open the repo in a browser while signed out, or in a private window, to
+   confirm it really is public. Paste that URL into your report.
+
+BEFORE YOU COMMIT
+-----------------
+Run `git status` and confirm none of these appear:
+
+  deployment-record.json        contains your subscription id
+  evidence-subscription.json    contains your subscription and tenant details
+  *.pubxml / *.publishsettings  can contain deployment credentials
+  bin/ obj/                     build output, not source
+
+The supplied .gitignore excludes all of them. If any is listed anyway, you are
+running git from the wrong folder - the .gitignore must sit beside them.
+
+If you have already committed something sensitive, do not just delete it in a
+later commit; the value stays in the history. Rotate the credential in Azure
+(App Service > Overview > Reset publish profile) and start a fresh repo.
